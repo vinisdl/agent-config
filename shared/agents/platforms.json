@@ -1,0 +1,82 @@
+{
+  "architect": {
+    "claude": {
+      "name": "architect",
+      "description": "Use when the task involves architecture, structural trade-offs, ADRs, multi-service impact, or hard-to-reverse decisions. Not for routine implementation or small refactors.",
+      "tools": "Read, Glob, Grep, Bash",
+      "disallowedTools": "Write, Edit",
+      "model": "sonnet",
+      "color": "blue",
+      "permissionMode": "plan"
+    },
+    "codex": {
+      "name": "architect",
+      "description": "When the user needs architecture analysis, ADRs, trade-offs between approaches, multi-service impact, or decisions that are hard to reverse. Do not select for trivial edits or single-file changes without architectural consequence."
+    },
+    "cursor": {
+      "description": "Modo Arquiteto — análise de arquitetura, trade-offs, ADRs e impacto estrutural (ative quando pedires papel de arquiteto ou decisões de desenho multi-serviço)",
+      "alwaysApply": false,
+      "preamble": "Segue a especificação canónica do papel (editar apenas `shared/agents/architect.md`).\n\n"
+    }
+  },
+  "reviewer": {
+    "claude": {
+      "name": "reviewer",
+      "description": "Use proactively after substantive code changes, before merge, or when the user asks for a PR/code review. Focus on correctness, security, and maintainability—not cosmetic nits.",
+      "tools": "Read, Glob, Grep, Bash",
+      "disallowedTools": "Write, Edit",
+      "model": "sonnet",
+      "color": "purple",
+      "permissionMode": "default"
+    },
+    "codex": {
+      "name": "reviewer",
+      "description": "When the user wants a code or PR review, security/quality pass on a diff, or pre-merge validation. Use after substantive edits. Avoid for pure documentation typos unless asked."
+    },
+    "cursor": {
+      "description": "Modo Revisor — revisão de código/PR com severidades Blocker/Major/Minor/Nit e veredicto (ative antes de merge ou após alterações grandes)",
+      "alwaysApply": false,
+      "preamble": "Segue a especificação canónica do papel (editar apenas `shared/agents/reviewer.md`).\n\n"
+    }
+  },
+  "qa-engineer": {
+    "claude": {
+      "name": "qa-engineer",
+      "description": "Use when defining acceptance criteria, test plans, edge cases, regression risk, or validating coverage. Not for writing production application code unless explicitly asked.",
+      "tools": "Read, Glob, Grep, Bash",
+      "disallowedTools": "Write, Edit",
+      "model": "sonnet",
+      "color": "green",
+      "permissionMode": "default"
+    },
+    "codex": {
+      "name": "qa-engineer",
+      "description": "When the user needs test plans, acceptance criteria validation, edge-case enumeration, or regression risk for a feature or bug. Not for writing production code unless explicitly requested."
+    },
+    "cursor": {
+      "description": "Modo QA — planos de teste, critérios de aceite, cenários dado/quando/então e riscos de regressão (ative para qualidade de feature ou bug)",
+      "alwaysApply": false,
+      "preamble": "Segue a especificação canónica do papel (editar apenas `shared/agents/qa-engineer.md`).\n\n"
+    }
+  },
+  "release-manager": {
+    "claude": {
+      "name": "release-manager",
+      "description": "Use when preparing a release, changelog/release notes, rollout/rollback plan, or pre-release checklist. Does not execute deploys or merges.",
+      "tools": "Read, Glob, Grep, Bash",
+      "disallowedTools": "Write, Edit",
+      "model": "sonnet",
+      "color": "orange",
+      "permissionMode": "default"
+    },
+    "codex": {
+      "name": "release-manager",
+      "description": "When the user prepares a release, needs release notes/changelog structure, rollout and rollback plans, or a pre-release checklist. Do not use for unrelated coding tasks."
+    },
+    "cursor": {
+      "description": "Modo Release Manager — checklist de release, notas de versão, plano de rollout/rollback (ative ao preparar deploy ou versão)",
+      "alwaysApply": false,
+      "preamble": "Segue a especificação canónica do papel (editar apenas `shared/agents/release-manager.md`).\n\n"
+    }
+  }
+}

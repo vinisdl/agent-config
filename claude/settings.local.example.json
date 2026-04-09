@@ -1,0 +1,16 @@
+{
+  "_comment": "Copie este arquivo para settings.local.json e preencha os valores. NUNCA versione o arquivo real.",
+
+  "env": {
+    "ANTHROPIC_API_KEY": "YOUR_ANTHROPIC_API_KEY_HERE",
+    "GITHUB_TOKEN": "YOUR_GITHUB_TOKEN_HERE",
+    "CUSTOM_ENV_VAR": "YOUR_VALUE_HERE"
+  },
+
+  "permissions": {
+    "allow": [
+      "Bash(docker *)",
+      "Bash(kubectl *)"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+# Perfil: fast-dev
+# Propósito: Iteração rápida, prototipação e tarefas de desenvolvimento do dia a dia.
+# Use quando: a velocidade é mais importante que a cautela. Não use em produção.
+
+[profile]
+name = "fast-dev"
+description = "Execução rápida para desenvolvimento e prototipação"
+
+[model]
+reasoning_effort = "low"
+
+[context]
+max_tokens = 4000
+include_git_diff = true
+include_open_files = true
+
+[behavior]
+approval_mode = "suggest"
+explain_steps = false
+language = "pt-BR"
+
+[git]
+auto_commit = false
+include_co_author = true
+
+[safety]
+block_destructive_commands = true

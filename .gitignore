@@ -1,0 +1,74 @@
+# ──────────────────────────────────────────────
+# Overrides locais (nunca versionar)
+# ──────────────────────────────────────────────
+*.local.json
+*.local.toml
+*.local.yaml
+*.local.yml
+
+# ──────────────────────────────────────────────
+# Variáveis de ambiente e segredos
+# ──────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+secrets/
+.secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+
+# ──────────────────────────────────────────────
+# Arquivos de configuração real (use os .example)
+# ──────────────────────────────────────────────
+claude/settings.local.json
+codex/config.local.toml
+
+# ──────────────────────────────────────────────
+# Agentes gerados só em install/sync (metadados + corpo → home)
+# ──────────────────────────────────────────────
+claude/agents/**
+!claude/agents/.gitkeep
+codex/skills/**
+!codex/skills/.gitkeep
+cursor/rules/agent-*.mdc
+
+# ──────────────────────────────────────────────
+# Sistema operacional
+# ──────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ──────────────────────────────────────────────
+# Editores e IDEs
+# ──────────────────────────────────────────────
+.vscode/settings.json
+.vscode/*.code-workspace
+.idea/
+*.swp
+*.swo
+*~
+
+# ──────────────────────────────────────────────
+# Temporários e logs
+# ──────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+tmp/
+temp/
+
+# ──────────────────────────────────────────────
+# Node / package managers (se scripts usarem)
+# ──────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*

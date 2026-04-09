@@ -1,0 +1,47 @@
+# agent-config — Configuração base do Codex
+# Versão canônica compartilhada. Overrides locais: config.local.toml (não versionado).
+
+[model]
+# Sem modelo fixo — usa o padrao da ferramenta. Pode ser sobrescrito em config.local.toml.
+reasoning_effort = "medium"
+
+[context]
+# Quantidade máxima de tokens de contexto a incluir automaticamente
+max_tokens = 8000
+# Incluir diff do git automaticamente nas requisições
+include_git_diff = true
+# Incluir arquivos abertos no editor (quando disponível)
+include_open_files = false
+
+[behavior]
+# Pedir confirmação antes de executar comandos shell
+approval_mode = "suggest"
+# Linguagem de resposta padrão
+language = "pt-BR"
+# Incluir explicação dos passos ao executar tarefas
+explain_steps = true
+
+[git]
+# Criar commits automaticamente após mudanças aprovadas
+auto_commit = false
+# Prefixo padrão de mensagens de commit
+commit_prefix = ""
+# Incluir co-author no commit
+include_co_author = true
+
+[safety]
+# Bloquear comandos potencialmente destrutivos sem confirmação explícita
+block_destructive_commands = true
+# Lista de padrões de comando bloqueados (além dos padrões internos)
+blocked_patterns = [
+  "rm -rf /",
+  "DROP TABLE",
+  "curl * | bash",
+  "wget * | sh"
+]
+
+[ui]
+# Mostrar diff antes de aplicar mudanças
+show_diff_preview = true
+# Usar formatação colorida no terminal
+color_output = true

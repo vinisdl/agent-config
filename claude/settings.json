@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(npm run *)",
+      "Bash(npx *)",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep"
+    ],
+    "defaultMode": "dontAsk"  
+  },
+  "autoUpdatesChannel": "latest",
+  "env": {
+    "CLAUDE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[hook] Bash tool invoked — review command before execution'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": []
+  },
+
+  "includeCoAuthoredBy": true
+}

@@ -1,0 +1,26 @@
+# Exemplo de override local — Copie para config.local.toml e preencha os valores.
+# NUNCA versione o arquivo real. Este arquivo é apenas o template.
+
+[model]
+# Sobrescreva o modelo para uso local se necessário
+# name = "o3"
+# reasoning_effort = "high"
+
+[env]
+# Defina variáveis de ambiente necessárias para execução local
+OPENAI_API_KEY = "YOUR_OPENAI_API_KEY_HERE"
+GITHUB_TOKEN = "YOUR_GITHUB_TOKEN_HERE"
+# CUSTOM_VAR = "YOUR_VALUE_HERE"
+
+[behavior]
+# Ajuste o modo de aprovação para seu fluxo local
+# "auto" = executa tudo sem perguntar (use com cuidado)
+# "suggest" = sugere, aguarda aprovação
+# "manual" = sempre pede confirmação
+approval_mode = "suggest"
+language = "pt-BR"
+
+[git]
+# Habilite commits automáticos localmente se desejar
+# auto_commit = true
+# commit_prefix = "codex: "
